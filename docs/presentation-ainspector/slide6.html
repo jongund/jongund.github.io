@@ -2,7 +2,7 @@
 <html lang="en">
    <head>
       <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-      <title>Slide 6: OpenA11y Evaluation Library 3.0 and Web Standards</title>
+      <title>Slide 6: Version 5.0 Other Features</title>
       <link rel="stylesheet" type="text/css" href="../css/bootstrap.min.css">
       <link rel="stylesheet" type="text/css" href="../css/html-slides.css"><script src="../js/bootstrap.bundle.min.js"></script><script src="../js/html-slides-2.js"></script><style id="style"></style>
    </head>
@@ -32,22 +32,16 @@
          <div class="row">
             <div class="col"></div>
             <div class="col-md-12">
-               <h1 id="h1_title" class="title">OpenA11y Evaluation Library 3.0 and Web Standards</h1>
+               <h1 id="h1_title" class="title">Version 5.0 Other Features</h1>
                <ul>
-                  <li>Supports the following W3C standards:
-          <ul>
-                        <li><a href="https://www.w3.org/TR/wai-aria-1.2/">Accessible Rich Internet Application (ARIA) 1.2 Specification</a></li>
-                        <li><a href="https://www.w3.org/TR/html-aria/">Accessible Name and Description Computation 1.1</a></li>
-                        <li><a href="https://www.w3.org/TR/accname/">ARIA in HTML Specification</a></li>
-                        <li><a href="https://www.w3.org/TR/WCAG21/">Web content Accessibility Guidelines 2.1</a></li>
-                        <li><a href="https://www.w3.org/TR/WCAG22/">Web content Accessibility Guidelines 2.2</a></li>
-                     </ul>
-                  </li>
-               </ul>
-               <h2>Documentation and Source Code</h2>
-               <ul>
-                  <li><a href="https://opena11y.github.io/evaluation-library/rulesets.html">Ruleset Information</a></li>
-                  <li><a href="https://github.com/opena11y/evaluation-library">Source Code</a></li>
+                  <li>Ruleset options to run only rules related to <a href="https://opena11y.github.io/evaluation-library/rules-axe.html">aXe</a> and <a href="https://opena11y.github.io/evaluation-library/rules-wave.html">WAVE/poptech</a> rules. <br><strong>Note:</strong><span style="font-style: italic"> This is <em>not</em> a emulation of aXe and WAVE rules, but rules related OpenA11y rules. Not all aXe rules or WAVE/popetech rules currently have a corresponding OpenA11y Rule.</span></li>
+                  <li>Improved element highlighting</li>
+                  <li>
+             Added support for element collections in computing accessible names and descriptions: <code>ariaLabelledByElements</code>, <code>ariaDescribedByElements</code>, and <code>ariaErrorDescriptionElements</code>.
+          </li>
+                  <li>
+             Added support for element collections in computing ownership and control relationships: <code>ariaControlsElements</code> and <code>ariaOwensElements</code>.
+          </li>
                </ul>
             </div>
             <div class="col"></div>
