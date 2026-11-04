@@ -36,7 +36,7 @@
         font-weight: bold;
       }
     </style>
-    <title>AInspector Sidebar WCAG Evaluation</title>
+    <title>AInspector Side Panel for WCAG Evaluation</title>
     <contents>
 
       <div class="contact">
@@ -82,7 +82,7 @@
         </li>
 
         <li>
-           Submitted to Opera Add-ons for review, but is available as a self-hosted version on <a href="https://opena11y.github.io/ainspector/">documentation website</a>.
+           Self-hosted version on <a href="https://opena11y.github.io/ainspector/">documentation website</a>.
         </li>
       </ul>
     </contents>
@@ -102,18 +102,8 @@
   </slide>
 
   <slide>
-    <title>AInspector for WCAG Evaluation 4.1</title>
+    <title>Installing AInspector for WCAG Evaluation</title>
     <contents>
-
-      <h2>Version 4.1</h2>
-      <ul>
-        <li>New support for Chrome web browser (Note: Edge and Opera support coming soon).</li>
-        <li>Updated to use <a href="https://opena11y.github.io/evaluation-library/index.html">OpenA11y Evaluation Library 2.2.2</a></li>
-        <li>Updated JSON and CSV export formats to improve consistency.</li>
-        <li>Improved highlighting of page and element results.</li>
-      </ul>
-
-      <h2>Installation and Documentation</h2>
       <ul>
         <li><a href="https://addons.mozilla.org/en-US/firefox/addon/ainspector-wcag/">Chrome</a></li>
         <li><a href="https://addons.mozilla.org/en-US/firefox/addon/ainspector-wcag/">Firefox</a></li>
@@ -124,7 +114,88 @@
   </slide>
 
   <slide>
-    <title>OpenA11y Evaluation Library 2.2 and Web Standards</title>
+    <title>AInspector for WCAG Evaluation 5.0</title>
+    <contents>
+
+      <h2>Version 5.0</h2>
+
+       <ul>
+          <li>Ruleset options to run only rules related to <a href="https://opena11y.github.io/evaluation-library/rules-axe.html">aXe</a> and <a href="https://opena11y.github.io/evaluation-library/rules-wave.html">WAVE/poptech</a> rules. (<strong>Note:</strong> This is <em>not</em> a emulation but rules related OpenA11y rules and <em>not</em> all aXe rules or WAVE/popetech rules currently have a corresponding OpenA11y Rule.</li>
+          <li>Improved element highlighting</li>
+
+          <!-- New Rules -->
+
+          <li>New OpenA11y rules:
+             <ul>
+                <li>
+                `<a href="https://opena11y.github.io/evaluation-library/rule-keyboard-10.html#rc">
+                   Keyboard Rule 10</a> related to <code>tabindex</code> on non-interactive roles.
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-widget-16.html#rc">
+                     Widget Rule 16</a> for <code>aria-haspopup</code>.
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-widget-17.html#rc">
+                      Widget Rule 17</a> for <code>aria-braillelabel</code>.
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-widget-18.html#rc">
+                      Widget rule 18</a> for duplicate <code>accesskey</code> definitions.
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-timing-4.html#rc">
+                      Timing Rule 4</a> for meta refresh.
+                </li>
+             </ul>
+          </li>
+
+        <!-- Updated rules  -->
+
+          <li>Updated OpenA11y rules:
+             <ul>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-keyboard-4.html#rc">
+                      Keyboard Rule 4 to fail elements <code>tabindex</code> values greater than 0.
+                   </a>
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-keyboard-6.html#rc">
+                      Keyboard Rule 6 to include duplicate label[for] references to the same control.
+                   </a>
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-widget-1.html#rc">
+                      Widget Rule 1 to fix support for ignoring link and button roles.
+                   </a>
+                </li>
+                <li>
+                   <a href="https://opena11y.github.io/evaluation-library/rule-widget-13.html#rc">
+                      Widget Rule 13 to support <code>ariaLabelledByElements</code> property and to ignore elements using title or contents as the accessible name source.
+                   </a>
+                </li>
+             </ul>
+          </li>
+
+          <!-- Other updates -->
+
+          <li>
+             Added support for element collections in computing accessible names and descriptions: <code>ariaLabelledByElements</code>, <code>ariaDescribedByElements</code>, and <code>ariaErrorDescriptionElements</code>.
+          </li>
+          <li>
+             Added support for element collections in computing ownership and control relationships: <code>ariaControlsElements</code> and <code>ariaOwensElements</code>.
+          </li>
+          <li>
+             Added rulesets for related <a href="rules-axe.html">aXe</a> and <a href="rules-wave.html">Wave/Popetech</a> rules
+          </li>
+       </ul>
+
+    </contents>
+  </slide>
+
+
+  <slide>
+    <title>OpenA11y Evaluation Library 3.0 and Web Standards</title>
     <contents>
 
       <ul>
@@ -152,17 +223,68 @@
     <title>Ruleset Options</title>
     <contents>
       <figure>
-        <img src="images/options-ruleset.png" role="none"/>
+        <img src="images/chrome-options-ruleset.png" role="none"/>
          <figcaption>AInspector screen shot of ruleset options</figcaption>
       </figure>
-
-      <h2>Options</h2>
-      <ul>
-        <li><a href="https://www.w3.org/TR/wcag/">Web Content Accessibility Guideline</a> (WCAG) Version</li>
-        <li>Success Criterion Level</li>
-        <li>Rule scope</li>
-        <li><a href="https://www.w3.org/TR/wai-aria/">Accessible Rich Internet Application</a> (ARIA) specification</li>
-      </ul>
+      <h2 id="ruleset">Ruleset</h2>
+      <table class="table table-striped" aria-labelledby="ruleset">
+        <thead>
+          <tr>
+            <th rowspan="2">Option</th>
+            <th colspan="3">Number of Rules</th>
+            <th rowspan="2">Description</th>
+          </tr>
+          <tr>
+            <th>Level A</th>
+            <th>Level AA</th>
+            <th>Level AAA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="width: 6em">WCAG 2.0</td>
+            <td>96</td>
+            <td>21</td>
+            <td>1</td>
+            <td><a href="https://www.w3.org/TR/WCAG20/">Web Content Accessibility Guidelines 2.0</a> was published in 2008 and was a widely used reference for accessibility standards around the world.  This was the version available when AInspector for WCAG Evaluation 1.0 was released in 2015.</td>
+          </tr>
+          <tr>
+            <td>WCAG 2.1 (default)</td>
+            <td>103</td>
+            <td>29</td>
+            <td>4</td>
+            <td><a href="https://www.w3.org/TR/WCAG21/">Web Content Accessibility Guidelines 2.1</a> was published in 2018 and replaced version 2.0 in the accessibility standards.  This was the version available when AInspector for WCAG Evaluation 2.0 was released.</td>
+          </tr>
+          <tr>
+            <td>WCAG 2.2</td>
+            <td>104</td>
+            <td>36</td>
+            <td>4</td>
+            <td><a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines 2.2</a> was published in 2023 and is in the process of replacing 2.1 as a global accessibility standard.   This version was first published about the same time as  AInspector for WCAG Evaluation 3.0 was released. </td>
+          </tr>
+          <tr>
+            <td><a href="https://opena11y.github.io/evaluation-library/rules-fs.html">First Step</a></td>
+            <td>22</td>
+            <td>5</td>
+            <td>0</td>
+            <td>Is a basic set of rules that people new to accessibility could start with.  It is designed to help people get started in improving the accessibility of their websites.</td>
+          </tr>
+          <tr>
+            <td><a href="https://opena11y.github.io/evaluation-library/rules-axe.html">Related aXe</a></td>
+            <td>43</td>
+            <td>8</td>
+            <td>3</td>
+            <td>OpenA11y Rules with corresponding <a href="https://dequeuniversity.com/rules/axe/4.11/">aXe rules</a>. <strong>Note:</strong> Only 69 of the 100 aXe rules have a related OpenA11y rule.</td>
+          </tr>
+          <tr>
+            <td><a href="https://opena11y.github.io/evaluation-library/rules-wave.html">Related WAVE/popetech</a></td>
+            <td>55</td>
+            <td>5</td>
+            <td>0</td>
+            <td>OpenA11y Rules with corresponding <a href="https://wave.webaim.org/api/docs?format=html">WAVE/popetech rules</a>.  <strong>Note:</strong> Only 75 of the 109 WAVE/popetech rules have a related OpenA11y rule.</td>
+          </tr>
+        </tbody>
+      </table>
     </contents>
   </slide>
 
@@ -171,7 +293,7 @@
     <contents>
 
       <figure>
-        <img src="./images/view-rule-page.png" role="none"/>
+        <img src="./images/views-rule-landmark-1.png" role="none"/>
         <figcaption>AInspector screen shot of sidebar with at least one main landmark page rule result</figcaption>
       </figure>
 
@@ -190,7 +312,7 @@
     <title>All Rules View</title>
     <contents>
       <figure>
-        <img src="images/view-all-rules.png" role="none"/>
+        <img src="images/views-all-rules.png" role="none"/>
         <figcaption> AInspector screen shot of all rules view</figcaption>
       </figure>
 
@@ -213,7 +335,7 @@
     <title>Rule Group Result View</title>
     <contents>
       <figure>
-        <img src="images/view-rule-group.png" role="none"/>
+        <img src="images/views-rule-group.png" role="none"/>
         <figcaption>AInspector screen shot of image rule group view</figcaption>
       </figure>
 
@@ -231,7 +353,7 @@
     <contents>
 
       <figure>
-        <img src="images/view-rule.png" role="none"/>
+        <img src="images/views-rule.png" role="none"/>
         <figcaption>"AInspector screen shot of page, webstie and element results</figcaption>
       </figure>
 
@@ -265,7 +387,7 @@
     <contents>
 
       <figure>
-        <img src="./images/view-rule-color-contrast.png" role="none"/>
+        <img src="./images/views-rule-color-contrast.png" role="none"/>
         <figcaption>AInspector screen shot of sidebar with element result information for color contrast</figcaption>
       </figure>
 
@@ -292,7 +414,7 @@
     <contents>
 
       <figure>
-        <img src="./images/view-rule-table-cell.png" role="none"/>
+        <img src="./images/views-rule-table-cell.png" role="none"/>
         <figcaption>AInpsector screen shot of sidebar with element result information for table cells</figcaption>
       </figure>
 
@@ -306,7 +428,7 @@
       </ul>
 
       <figure>
-        <img src="./images/view-rule-table.png" role="none"/>
+        <img src="./images/views-rule-table.png" role="none"/>
         <figcaption>AInpsector screen shot of sidebar with element result information for tables</figcaption>
       </figure>
 
@@ -514,7 +636,7 @@
     <contents>
 
       <figure>
-        <img src="./images/export-dialog.png" role="none"/>
+        <img src="./images/chrome-options-export.png" role="none"/>
         <figcaption>AInpsector screen shot of export dialog open</figcaption>
       </figure>
 
@@ -549,7 +671,7 @@
 
 
  <slide>
-    <title>AInspector: Open-Source Code and Reporting Issues</title>
+    <title>Open-Source Code and Reporting Issues</title>
     <contents>
 
       <h2>Source Code</h2>
