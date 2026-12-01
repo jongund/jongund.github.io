@@ -43,6 +43,10 @@ table.data td div.sample {
   border: 1px solid gray;
 }
 
+table.data code {
+  color: light-dark(hsl(330.2, 66.5%, 45%), hsl(330.2, 66.5%, 55%));
+}
+
 ul.system-colors {
   margin: 0;
   padding: 0;
@@ -112,9 +116,11 @@ img.theme-switch-button {
 
 table tbody tr td.computed {
   font-style: italic;
-  background: #FDED77;
+  background:light-dark(hsl(52.84, 97.1%, 72.94%), hsl(52.84, 97.1%, 27.06%));
+  color: light-dark(black, white);
 }
 
 table tbody tr td.matched {
-  background: #CCFFCC;
+  background: light-dark(hsl(120, 100%, 90%), hsl(120, 100%, 10%));
+  color: light-dark(black, white);
 }
