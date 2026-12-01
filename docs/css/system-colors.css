@@ -116,7 +116,7 @@ img.theme-switch-button {
 
 table tbody tr td.computed {
   font-style: italic;
-  background:light-dark(hsl(52.84, 97.1%, 72.94%), hsl(52.84, 97.1%, 27.06%));
+  background:light-dark(hsl(52.84, 97.1%, 72.94%), hsl(52.84, 97.1%, 25%));
   color: light-dark(black, white);
 }
 
